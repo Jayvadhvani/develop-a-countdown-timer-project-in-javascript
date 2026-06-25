@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Develop a Countdown Timer Project in JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    
+    .timer-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 3rem;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .countdown-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .time-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .time-value {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 16px;
+      width: 90px;
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .time-label {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #94a3b8;
+    }
+
+    .controls {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-start {
+      background: #3b82f6;
+      color: white;
+    }
+    
+    .btn-start:hover { background: #2563eb; }
+
+    .btn-reset {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+    }
+    
+    .btn-reset:hover { background: rgba(255,255,255,0.1); }
+
+    /* Input section */
+    .input-section {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    input[type="datetime-local"] {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: rgba(0,0,0,0.2);
+      color: white;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+
+    @media (max-width: 600px) {
+      .countdown-wrapper { gap: 0.5rem; }
+      .time-value { width: 70px; height: 80px; font-size: 2rem; }
+      .timer-card { padding: 2rem 1rem; }
+    }
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Develop a Countdown Timer Project in JavaScript">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/develop-a-countdown-timer-project-in-javascript-4.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Develop a Countdown Timer Project in JavaScript">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/develop-a-countdown-timer-project-in-javascript-4.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Develop a Countdown Timer Project in JavaScript" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Develop a Countdown Timer Project in JavaScript</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/develop-a-countdown-timer-project-in-javascript-4" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="develop-a-countdown-timer-project-in-javascript-4.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+
+  <div class="timer-card">
+    <h1 class="title" id="eventTitle">Launch Countdown</h1>
+    
+    <div class="countdown-wrapper">
+      <div class="time-box">
+        <div class="time-value" id="days">00</div>
+        <div class="time-label">Days</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="hours">00</div>
+        <div class="time-label">Hours</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="minutes">00</div>
+        <div class="time-label">Mins</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="seconds">00</div>
+        <div class="time-label">Secs</div>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <label for="targetDate" style="color:#94a3b8; font-size: 0.9rem;">Set a target date:</label>
+      <input type="datetime-local" id="targetDate">
+      <div class="controls">
+        <button class="btn btn-start" id="startBtn">Start Timer</button>
+        <button class="btn btn-reset" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set a default date (10 days from now)
+    const defaultDate = new Date();
+    defaultDate.setDate(defaultDate.getDate() + 10);
+    
+    // Format date for input
+    const tzoffset = (new Date()).getTimezoneOffset() * 60000;
+    const localISOTime = (new Date(defaultDate - tzoffset)).toISOString().slice(0, 16);
+    document.getElementById('targetDate').value = localISOTime;
+
+    let countdownInterval;
+    let targetTime = defaultDate.getTime();
+
+    const elements = {
+      days: document.getElementById('days'),
+      hours: document.getElementById('hours'),
+      minutes: document.getElementById('minutes'),
+      seconds: document.getElementById('seconds')
+    };
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const difference = targetTime - now;
+
+      if (difference <= 0) {
+        clearInterval(countdownInterval);
+        document.getElementById('eventTitle').textContent = "Event Started!";
+        Object.values(elements).forEach(el => el.textContent = "00");
+        return;
+      }
+
+      // Calculations
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      // DOM Updates with zero padding
+      elements.days.textContent = days.toString().padStart(2, '0');
+      elements.hours.textContent = hours.toString().padStart(2, '0');
+      elements.minutes.textContent = minutes.toString().padStart(2, '0');
+      elements.seconds.textContent = seconds.toString().padStart(2, '0');
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const inputDate = document.getElementById('targetDate').value;
+      if (!inputDate) return;
+      
+      targetTime = new Date(inputDate).getTime();
+      document.getElementById('eventTitle').textContent = "Counting Down...";
+      
+      clearInterval(countdownInterval);
+      updateTimer(); // Initial call
+      countdownInterval = setInterval(updateTimer, 1000);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      clearInterval(countdownInterval);
+      document.getElementById('eventTitle').textContent = "Timer Reset";
+      Object.values(elements).forEach(el => el.textContent = "00");
+    });
+
+    // Start by default
+    updateTimer();
+    countdownInterval = setInterval(updateTimer, 1000);
+  </script>
+
+</body></html>
